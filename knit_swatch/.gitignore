@@ -1,0 +1,18 @@
+.vs/
+build/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.obj
+*.pdb
+*.ilk
+*.exe
+/knit_swatch
+swatch.obj
+*.obj
+
+# Re-include files the root .gitignore excludes
+!Makefile
+!lib/glfw3.lib
