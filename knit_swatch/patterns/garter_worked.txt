@@ -1,0 +1,11 @@
+@worked
+# Garter stitch written the way you knit it: knit every row (10 sts, 8 rows).
+# First line = row 1 (right side). Compare with garter.txt, the same fabric drawn as seen from the front.
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK

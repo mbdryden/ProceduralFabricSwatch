@@ -1,0 +1,11 @@
+@worked
+# Seed stitch over an odd number of stitches: every row is "K1, *P1, K1; rep from *" (9 sts, 8 rows).
+# Because wrong-side rows are worked from the back, the same row makes a checkerboard.
+KPKPKPKPK
+KPKPKPKPK
+KPKPKPKPK
+KPKPKPKPK
+KPKPKPKPK
+KPKPKPKPK
+KPKPKPKPK
+KPKPKPKPK

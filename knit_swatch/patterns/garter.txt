@@ -1,0 +1,9 @@
+# garter as it looks from the front: alternating knit and purl rows
+KKKKKKKKKK
+PPPPPPPPPP
+KKKKKKKKKK
+PPPPPPPPPP
+KKKKKKKKKK
+PPPPPPPPPP
+KKKKKKKKKK
+PPPPPPPPPP
