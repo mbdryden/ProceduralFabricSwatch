@@ -18,3 +18,7 @@ struct Mesh {
 // (double reflection method, Wang et al. 2008) so the tube does not flip at inflection points
 // does nothing if curve has fewer than 2 samples or fewer than 3 sides
 void appendTube(Mesh& mesh, const std::vector<CurveSample>& curve, float radius, int sides);
+
+// the rotation-minimizing reference direction appendTube uses: one unit vector per sample,
+// perpendicular to that sample's tangent. (The second frame axis is cross(t, r).)
+std::vector<Vec3> rotationMinimizingFrame(const std::vector<CurveSample>& curve);

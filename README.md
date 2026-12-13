@@ -37,3 +37,10 @@ Lighting fibers
 SR Marschner; Light Scattering from Human Hair Fibers
 I SADEGHI; A Practical Microcylinder Appearance Model for Cloth Rendering
 Highlights on fiber and effects of multicolored yarn
+
+## Running (Windows)
+
+Needs the Visual Studio C++ build tools. GLFW is bundled in `knit_swatch/include` and `knit_swatch/lib`.
+
+- `run_ply_preview.bat`: Yubeen's ply and swatch preview (`ply_preview.cpp`, see `PLY.md`).
+- `run_knit_swatch.bat`: the combined viewer. Pattern files (`knit_swatch/patterns`) are turned into stitch geometry, and the yarn is drawn with Yubeen's 3-ply yarn model. Y switches between plied yarn and the plain construction tube, F toggles fuzz, Up/Down changes the pattern, P saves a screenshot. See `knit_swatch/README.txt`.

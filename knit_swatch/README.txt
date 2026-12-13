@@ -20,14 +20,22 @@ to left, rows alternate direction, and the yarn turns at each edge into the next
 centerline is a cubic B-spline swept into a tube. Each loop is pulled through the loop below it;
 purl is the knit loop mirrored front-to-back.
 
+Each loop is a smooth curve through key points modelled on real stockinette: the sinker behind at
+the cell edge, the bottom of the "V" where the leg passes through the loop below, a straight leg
+in front, the shoulder, and the head tucked behind the next row's legs. The fabric is about two
+yarn diameters thick and a stitch is about four and a half yarn diameters wide, close to real
+knitting, so neighbouring loops nest against each other and the pattern reads clearly.
+
 Files
   src/vec3.hpp          vector math
   src/bspline.*         uniform cubic B-spline sampling (clamped ends)
   src/tube.*            sweep a circle along the curve with rotation-minimizing frames
-  src/stitch.*          parametric knit loop + shape parameters (purl = z flipped; which side a
-                        loop's head lies on is set by the stitch worked into it)
+  src/stitch.*          knit loop through key points + shape parameters (purl = z flipped; which
+                        side a loop's head and leg tops lie on is set by the stitch worked into it)
   src/pattern.*         grid parser
   src/swatch.*          tile stitches by grid cell into rows -> curves -> tube mesh
+  src/plied_yarn.*      Yubeen's yarn (../ply_preview.cpp) laid along the swatch: 3 twisted plies as
+                        geometry, fibers as shaded ridges, contact shading, fuzz, her grain texture
   src/check.*           yarn-yarn intersection, curvature, and interlock check (both legs of every
                         loop must pass through the loop below it; per-leg linking number)
   src/main.cpp          GLFW viewer (needs only GLFW; no GL loader file)
@@ -43,12 +51,20 @@ Build (Linux/macOS)
   make obj PATTERN=patterns/diamond.txt OUT=diamond.obj        # no GLFW needed
 
 Build (Windows)
-  Copy include/GLFW/ and lib/glfw3.lib from the course starter into this folder, open
-  knit_swatch.sln in Visual Studio 2026 (x64), build, run from the project root.
+  Double-click ../run_knit_swatch.bat (builds Release with the VS C++ build tools and runs), or open
+  knit_swatch.sln in Visual Studio (x64), build, run from this folder. GLFW is bundled in include/ + lib/.
 
-Viewer: drag = orbit, scroll = zoom, Up/Down = next/previous pattern, R = reload, W = wireframe.
+Viewer: drag = orbit, scroll = zoom, Up/Down = next/previous pattern, R = reload, W = wireframe,
+        Y = plied yarn / plain tube, F = fuzz on/off, P = save screenshot_N.png
+  knit_swatch --screenshot out.png [pattern] [--plain] [--no-fuzz] [--zoom 3] [--yaw 0.5] [--pitch 0.3]
+        renders one frame without opening a window.
 
 Known limits
   - Rest shape only; no physics. No cast-on/bind-off edges; the yarn simply starts at the bottom
     right and ends at the top. Edge turns are a smooth arc, not a modelled selvedge stitch.
   - Set SwatchParams::joinRows = false to draw every row as its own strand.
+
+AI Usage (Brooke)
+  AI was used to help create a first draft of the stitch geometry, integrate both Brooke and Yubeen's
+  parts, and debug. The yarn geometry model, pattern format, stitch types, and testing were decided
+  upon and implemented by Brooke.

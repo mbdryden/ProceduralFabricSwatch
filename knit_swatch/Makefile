@@ -6,10 +6,11 @@
 CXX ?= c++
 PKG_CONFIG ?= pkg-config
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra
+CXXFLAGS += -pthread   # plied yarn contact shading runs on all cores
 CPPFLAGS += -Isrc $(shell $(PKG_CONFIG) --cflags glfw3 2>/dev/null)
 LDLIBS += $(shell $(PKG_CONFIG) --libs glfw3 2>/dev/null)
 BUILD_DIR := build/unix
-CORE := src/bspline.cpp src/tube.cpp src/stitch.cpp src/pattern.cpp src/swatch.cpp src/check.cpp
+CORE := src/bspline.cpp src/tube.cpp src/stitch.cpp src/pattern.cpp src/swatch.cpp src/check.cpp src/plied_yarn.cpp
 PATTERN ?= patterns/rib2x2.txt
 OUT ?= swatch.obj
 

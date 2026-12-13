@@ -108,6 +108,11 @@
     <ClCompile Include="src\pattern.cpp" />
     <ClCompile Include="src\swatch.cpp" />
     <ClCompile Include="src\check.cpp" />
+    <ClCompile Include="src\plied_yarn.cpp">
+      <!--Builds the plied yarn mesh (~1M vertices): optimized even in Debug so pattern switching stays fast.-->
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">MaxSpeed</Optimization>
+      <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</BasicRuntimeChecks>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\vec3.hpp" />
@@ -117,6 +122,7 @@
     <ClInclude Include="src\pattern.hpp" />
     <ClInclude Include="src\swatch.hpp" />
     <ClInclude Include="src\check.hpp" />
+    <ClInclude Include="src\plied_yarn.hpp" />
     <ClInclude Include="include\GLFW\glfw3.h" />
     <ClInclude Include="include\GLFW\glfw3native.h" />
   </ItemGroup>

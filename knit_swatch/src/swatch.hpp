@@ -7,9 +7,9 @@
 
 struct SwatchParams {
     StitchParams stitch;
-    float yarnRadius = 0.07f;
-    int pointsPerStitch = 16;    // control points per stitch loop
-    int samplesPerSegment = 8;
+    float yarnRadius = 0.11f;
+    int pointsPerStitch = 32;    // control points per stitch loop
+    int samplesPerSegment = 4;
     int tubeSides = 12;
     bool joinRows = true;        // one continuous yarn: rows alternate direction and turn at the
                                  // edges (flat knitting). false: every row is its own strand.

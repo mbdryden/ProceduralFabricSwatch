@@ -16,3 +16,5 @@ swatch.obj
 # Re-include files the root .gitignore excludes
 !Makefile
 !lib/glfw3.lib
+screenshot_*.png
+.vscode/
